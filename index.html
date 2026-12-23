@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakhi Cafe and Supermarket</title>
+<meta name="description" content="Sakhi Cafe and Supermarket: fried rice, noodles, momos, snacks and daily essentials.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1b3d;--deep:#08122b;--gold:#e8b64c;--ink:#f7f1e1;--soft:#b9c0d6}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1}
+a{color:inherit}
+nav{position:sticky;top:0;display:flex;justify-content:space-around;background:var(--deep);padding:12px;z-index:2}
+nav a{text-decoration:none;font-weight:600}
+header,section,footer{max-width:720px;margin:auto;padding:48px 22px}
+header{text-align:center}
+h1{font-size:clamp(4rem,22vw,8rem);color:var(--gold);font-weight:900}
+header p{font-size:1.25rem}
+.awning{height:28px;background:radial-gradient(circle at 20px 0,var(--gold) 20px,transparent 21px) 0 0/40px 28px repeat-x}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn{background:var(--gold);color:var(--deep);padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none}
+h2{font-size:2rem;color:var(--gold);margin-bottom:12px}
+h3{font-size:1.25rem;margin:28px 0 6px}
+li{list-style:none;display:flex;align-items:baseline;gap:8px;padding:6px 0}
+li i{flex:1;border-bottom:2px dotted #e8b64c66}
+li b{color:var(--gold)}
+ul{padding:0}
+footer{text-align:center;color:var(--soft)}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<nav><a href="#menu">Menu</a><a href="#market">Supermarket</a><a href="#visit">Visit us</a></nav>
+<div class="awning"></div>
+<header>
+<h1>Sakhi</h1>
+<p>Cafe and Supermarket</p>
+<p style="color:var(--soft);font-size:1rem;margin-top:12px">Hot food at the counter, daily needs on the shelves.</p>
+<div class="btns"><a class="btn" href="#menu">See the menu</a><a class="btn" data-link="wa" hidden>Order on WhatsApp</a></div>
+</header>
+
+<section id="menu">
+<h2>Cafe menu</h2>
+<div id="list"></div>
+</section>
+
+<section id="market">
+<h2>Supermarket</h2>
+<p>Pick up your everyday needs while your food is being made.</p>
+<ul>
+<li>Groceries and staples</li>
+<li>Milk and dairy</li>
+<li>Biscuits, snacks and cold drinks</li>
+<li>Household and personal care</li>
+</ul>
+</section>
+
+<section id="visit">
+<h2>Visit us</h2>
+<p id="address"></p>
+<p id="hours"></p>
+<div class="btns">
+<a class="btn" data-link="call" hidden>Call us</a>
+<a class="btn" data-link="map" hidden>Get directions</a>
+</div>
+</section>
+<footer>Sakhi Cafe and Supermarket</footer>
+
+<script>
+// ===== EDIT YOUR DETAILS HERE (type between the quotes) =====
+const shop = {
+  phone: "",      // 10 digits, e.g. 98XXXXXXXX
+  address: "",
+  hours: "",      // e.g. Open daily, 9 AM to 10 PM
+  mapLink: ""     // Google Maps share link
+};
+// ===== EDIT YOUR MENU HERE: ["Item","Price"] =====
+const menu = {
+  "Fried rice": [["Chicken Fried Rice","70/110"]],
+  "Noodles": [["Paneer Noodles","60/90"],["Mushroom Noodles","60/90"],["Chicken Noodles","80/120"]],
+  "Chinese starters": [["Paneer Manchurian","50/80"]],
+  "Momos": [["Veg Momos","45/80"],["Non Veg Momos","55/90"]],
+  "Snacks": [["Chicken Nuggets","80"],["Potato Twister","70"]]
+};
+// ===== No need to change anything below =====
+document.getElementById("list").innerHTML = Object.entries(menu).map(([name, items]) =>
+  `<h3>${name}</h3><ul>${items.map(([n,p]) => `<li>${n}<i></i><b>${p}</b></li>`).join("")}</ul>`).join("");
+document.getElementById("address").textContent = shop.address;
+document.getElementById("hours").textContent = shop.hours;
+const links = {
+  wa: shop.phone && "https://wa.me/91" + shop.phone,
+  call: shop.phone && "tel:+91" + shop.phone,
+  map: shop.mapLink
+};
+document.querySelectorAll("[data-link]").forEach(a => {
+  const url = links[a.dataset.link];
+  if (url) { a.href = url; a.hidden = false; }
+});
+</script>
+</body>
+</html>
